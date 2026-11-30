@@ -23,6 +23,8 @@ Optional next: the possible-later items below, or an uptime ping.
 | Netlify linked to GitHub (auto-deploy on push) | ✅ done 2026-11-27 |
 | Live link in the README | ✅ done 2026-11-27 |
 | Showcase assets (cover, walkthrough video, screenshots, portfolio texts) in `docs/showcase/` | ✅ done 2026-11-30 |
+| Figma desktop fidelity pass + motion layer (WebGL ocean, GSAP) | ✅ done 2026-11-30 |
+| Figma tablet (834) / mobile (375) pixel pass | ⬜ blocked: Figma MCP quota used up; needs the frames exported once into `design/figma/` (see Open questions) |
 | Live link in the owner's portfolio / freelance profiles (texts ready in `docs/showcase/portfolio.md`) | ⬜ owner |
 
 Possible later: a create-listing form, a buy flow that writes `Sale`
@@ -53,10 +55,22 @@ Full reasoning in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Open questions
 
+- Tablet/mobile Figma frames: the owner either exports all frames once
+  (Figma: click canvas → Ctrl+A → Export → PNG 1x → zip into
+  `design/figma/`), or enables the Figma desktop Dev Mode MCP (local, no quota).
+  Driving the heavy file through the Chrome extension didn't work (tab stays busy).
+
 - Keep the Render service awake with an uptime ping (one service fits the
   750 free hours), or accept a ~1 min cold start?
 
 ## Done
+
+- 2026-11-30 (later): desktop Figma fidelity pass (container 1050, hero 510
+  columns, Top Creators 12 in a 4/2/1 grid, Marketplace spacing, NFT "Go To
+  Artist Page", artist cover + avatar overlap, Rankings card rows, auth form),
+  documented in docs/FIGMA-GAPS.md. Motion: WebGL ocean (ocean.js), GSAP
+  ScrollTrigger reveals + 360° hero card (reveal.js), reduced-motion safe.
+  Showcase cover and 35 s video re-made with a real screen recording.
 
 - 2026-11-30: showcase kit in `docs/showcase/` (1600×1200 cover, 32 s
   walkthrough MP4 at 4.7 MB, six live-site screenshots, portfolio texts for
