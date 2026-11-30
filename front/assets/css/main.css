@@ -1390,9 +1390,20 @@ i.none {
   /* Creators cards start from here */
 }
 .top-creators__flex {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 30px;
-  flex-wrap: wrap;
+}
+@media screen and (max-width: 1050px) {
+  .top-creators__flex {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 490px) {
+  .top-creators__flex {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 .top-creators .creator {
   position: relative;

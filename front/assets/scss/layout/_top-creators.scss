@@ -41,10 +41,21 @@
 
 
     /* Creators cards start from here */
+    // A grid, not flex-wrap: with 9 creators the last flex row had one
+    // card stretched across the whole width. Figma: 4 per row on desktop,
+    // 2 on tablet, 1 on mobile.
     &__flex {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 30px;
-        flex-wrap: wrap;
+
+        @include media-max($bp-tablet) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @include media-max($bp-mobile) {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
     }
 
     .creator {
