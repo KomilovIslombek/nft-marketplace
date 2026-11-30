@@ -1,7 +1,8 @@
 // =====================================================
 // _AUTH.SCSS
 // Shared layout for Create Account (register) and Login pages.
-// Desktop: image left, form right. Tablet/mobile: image on top, stacked.
+// Desktop and tablet: image left, form right (Figma tablet: 397px image,
+// 40px gap, form column). Mobile: image on top, stacked.
 // =====================================================
 
 // Hidden by default — only revealed once auth-form.js confirms the
@@ -22,8 +23,14 @@ body.is-guest .auth {
     min-height: 690px;
 
     @include media-max($bp-tablet) {
+        min-height: 615px;
+        gap: 40px;
+    }
+
+    @include media-max($bp-mobile) {
         flex-direction: column;
         min-height: auto;
+        gap: 0;
     }
 
     &__image-wrapper {
@@ -31,12 +38,13 @@ body.is-guest .auth {
         max-width: 50%;
 
         @include media-max($bp-tablet) {
-            max-width: 100%;
-            height: 280px;
+            flex: 0 0 calc(50% - 20px);
         }
 
         @include media-max($bp-mobile) {
-            height: 200px;
+            flex: none;
+            max-width: 100%;
+            height: 232px;
         }
     }
 
@@ -56,12 +64,12 @@ body.is-guest .auth {
         padding: 100px 60px;
 
         @include media-max($bp-tablet) {
-            max-width: 100%;
-            padding: 48px;
+            max-width: none;
+            padding: 80px 72px 80px 0;
         }
 
         @include media-max($bp-mobile) {
-            padding: 24px;
+            padding: 30px 30px 40px;
         }
     }
 
@@ -70,15 +78,22 @@ body.is-guest .auth {
         color: $text-color-white;
         margin-bottom: 16px;
 
-        @include media-max($bp-mobile) {
-            @include work-sans(700, 28px, 120%);
+        // Figma tablet and mobile: H3 Work Sans 38/46, 20px above the subhead.
+        @include media-max($bp-tablet) {
+            @include work-sans(600, 38px, 46px);
+            margin-bottom: 20px;
         }
     }
 
+    // White in every Figma frame (it was grey).
     &__subtitle {
         @include work-sans(400, 16px, 150%);
-        color: $caption-label-text;
+        color: $text-color-white;
         margin-bottom: 40px;
+
+        @include media-max($bp-tablet) {
+            line-height: 22px;
+        }
     }
 
     &__switch {

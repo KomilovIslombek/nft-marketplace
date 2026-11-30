@@ -11,6 +11,15 @@
     gap: 20px;
     max-width: 330px; // Figma form column width
 
+    // Figma Typeform: inputs 15px apart, the button 30px below them.
+    @include media-max($bp-tablet) {
+        gap: 15px;
+    }
+
+    @include media-max($bp-mobile) {
+        max-width: none;
+    }
+
     &__group {
         position: relative;
         display: flex;
@@ -20,12 +29,15 @@
     &__icon {
         position: absolute;
         left: 20px;
-        top: 14px; // centred on the 46px input (the group also holds the error line)
         // transform: translateY(-50%);
-        width: 18px;
-        height: 18px;
-        color: $caption-label-text;
+        width: 20px; // Figma Type Form: 20px icon, 20px from the left edge
+        height: 20px;
+        top: 13px;
         pointer-events: none; // clicks pass through to the input underneath
+        z-index: 1; // the input comes later in the DOM; without this it covers the icon
+        // The icon files are white (made for the old dark inputs). On the
+        // white Figma inputs that made them invisible: turn them grey.
+        filter: brightness(0) opacity(0.5);
     }
 
     // Figma: white 46px pills with a grey outline and dark text.
@@ -61,6 +73,15 @@
         color: #ff4d4f;
         margin-top: 6px;
         min-height: 16px; // reserves space so the layout doesn't jump when an error appears
+
+        // Below desktop the Figma inputs sit 15px apart, so the empty line
+        // isn't reserved there: it appears (and pushes the next field down)
+        // only when there is an error to show.
+        @include media-max($bp-tablet) {
+            &:empty {
+                display: none;
+            }
+        }
     }
 
     // Server-side / general errors (e.g. "email already exists") — hidden by default via [hidden]
@@ -75,6 +96,12 @@
 
     &__submit {
         height: 56px;
+
+        @include media-max($bp-tablet) {
+            height: 46px;
+            margin-top: 15px;
+        }
+
         border: none;
         border-radius: $radius-lg;
         background: $call-to-action;

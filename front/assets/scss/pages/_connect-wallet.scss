@@ -12,8 +12,15 @@
     align-items: stretch;
     column-gap: 60px;
 
+    // Figma tablet: still side by side, a 397px image, 40px gap, 530px tall.
     @include media-max($bp-tablet) {
+        column-gap: 40px;
+        min-height: 530px;
+    }
+
+    @include media-max($bp-mobile) {
         flex-direction: column;
+        min-height: auto;
     }
 
     &__media {
@@ -21,7 +28,13 @@
         min-height: 400px;
 
         @include media-max($bp-tablet) {
-            min-height: 240px;
+            flex: 0 0 calc(50% - 20px);
+            min-height: 0;
+        }
+
+        @include media-max($bp-mobile) {
+            flex: none;
+            height: 232px;
         }
     }
 
@@ -40,8 +53,18 @@
         justify-content: center;
         padding: 100px 0;
 
+        // !important: this is also a .container-section, whose tablet
+        // shorthand (72px on both sides) would otherwise win and push the
+        // column 67px past the screen edge.
         @include media-max($bp-tablet) {
-            padding: 50px 30px;
+            justify-content: flex-start;
+            min-width: 0;
+            padding: 80px 72px 80px 0 !important;
+        }
+
+        @include media-max($bp-mobile) {
+            gap: 30px;
+            padding: 30px 30px 40px !important;
         }
     }
 
@@ -58,7 +81,7 @@
         color: $text-color-white;
 
         @include media-max($bp-tablet) {
-            @include work-sans(600, 34px, 120%);
+            @include work-sans(600, 38px, 46px);
         }
     }
 
@@ -67,7 +90,7 @@
         color: $text-color-white;
 
         @include media-max($bp-tablet) {
-            @include work-sans(400, 16px, 140%);
+            @include work-sans(400, 16px, 22px);
         }
     }
 
@@ -85,6 +108,10 @@
         gap: 20px;
         height: 72px;
         padding: 0 20px 0 40px;
+
+        @include media-max($bp-tablet) {
+            height: 60px; // Figma tablet/mobile wallet buttons
+        }
         border: 1px solid $call-to-action;
         border-radius: $radius-lg;
         background: $background-secondary;
@@ -109,5 +136,10 @@
         border-radius: 50%;
         object-fit: cover;
         flex-shrink: 0;
+
+        @include media-max($bp-tablet) {
+            width: 32px;
+            height: 32px;
+        }
     }
 }
