@@ -22,3 +22,8 @@ Thumbs.db
 
 # ===== Misc =====
 *.tmp
+
+# Figma personal access token for tools/figma-export.mjs
+design/.figma-token
+# Figma frame renders: ~50 MB, regenerate with tools/figma-export.mjs
+design/figma/*.png
