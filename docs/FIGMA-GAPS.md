@@ -40,14 +40,44 @@ that do nothing. Reasoning: [DECISIONS.md](DECISIONS.md#1-no-fake-data-on-screen
 | Category filter chips on Marketplace | Not in Figma; added so the page can actually be filtered |
 | "Continue with Google" + "Log in" link on Create Account | Not in Figma; real features |
 
-## Not verified pixel by pixel yet
+## Tablet (834) and mobile (375) pass
 
-- **Tablet (834) and mobile (375) frames.** The Figma MCP API's monthly limit
-  on the Starter plan ran out after the desktop renders, so those frames
-  couldn't be downloaded for a side-by-side check. The layout was checked
-  against their structure (section order and sizes from the file's metadata):
-  section order matches, and gutters now match (72 px tablet, 30 px mobile).
-  A pixel-level tablet/mobile pass needs either the next month's quota or a
-  paid Figma seat.
+Compared on 2026-11-30 against the exported frames in `design/figma/`, with
+exact layer geometry from `tools/figma-layout.mjs` (Figma REST API) and
+full-page headless-Chrome screenshots of the site at 834 and 375 px. After
+the pass every page is within about 10 px of its frame in section spacing,
+type sizes and layout; the page heights differ only by real data (more or
+fewer NFTs) and the deliberate differences above. No horizontal scroll at
+either width.
+
+| Where | Gap | Fix |
+|---|---|---|
+| All pages | Header was 100 px tall with 30 / 20 px side padding; Figma's navigation is 54 px with 50 px (tablet) / 30 px (mobile) padding | `abstracts/_base.scss`, `layout/_header.scss` (menu overlay now starts at 54 px) |
+| Homepage hero | 40 px above and below instead of 80 (tablet); card image 240 / 260 px instead of 221 / 206 (Figma's card is square); stat labels in Space Mono instead of Work Sans; mobile stats spread edge to edge instead of three 85 px columns; subtitle forced into Title Case | `layout/_hero.scss` |
+| Homepage, Top Categories | Its own 80 px padding stacked on the container's 40 px, doubling the gap; no 10 px between heading and subhead | `layout/_top-categories.scss` |
+| Homepage, Top Creators | Showed 9 creators below desktop; Figma shows 6 on tablet, 5 on mobile | `layout/_top-creators.scss` (the rest are hidden there, the ranking is unchanged) |
+| Homepage, Browse Categories | Heading stayed 38 px; Figma uses 28 below desktop | `layout/_browse-categories.scss` |
+| Homepage, Discover More | Cards had a hard 330 px minimum, so on a 375 screen they ran 15 px into the right gutter; 60 px header gap instead of 40; 40 px bottom padding instead of 80 / 60 | `layout/_discover-more.scss` |
+| Homepage, Spotlight | Tablet: content in the middle of the banner and the stats panel on its own row; Figma has text and panel side by side at the bottom, 60 px above the edge. 100 px margin under the banner that Figma doesn't have. Mobile: 60 px gaps instead of 30 | `layout/_spotlight.scss` |
+| Homepage, How it works | Mobile card text centred; Figma left-aligns it beside the icon | `layout/_how-it-works.scss` |
+| Homepage, newsletter | Tablet photo shrank to 227 px (flex item) instead of 300; 40 px bottom padding instead of 80; subtitle forced into Title Case | `layout/_join-us.scss` |
+| Create Account / Login | Tablet stacked a 945 px image above the form; Figma keeps image and form side by side (397 px image, 40 px gap). Mobile image 425 px instead of 232. Field gap 42 px instead of 15 (a reserved error line); title 40 / 28 px instead of 38; grey subtitle instead of white | `layout/_auth.scss`, `layout/_auth-form.scss` (the error line now appears only when there's an error, below desktop) |
+| Create Account / Login, all sizes | The input icons were white PNGs on the white inputs, i.e. invisible | Tinted grey with a CSS filter, 20 px as in Figma (`layout/_auth-form.scss`) |
+| Connect Wallet | Same stacking as Create Account on tablet; wallet buttons 72 px instead of 60 | `pages/_connect-wallet.scss` |
+| Artist | Avatar overlapped the cover by 60 px instead of 70; on mobile it was 88 px and left-aligned instead of 120 px and centred. Name 34 px instead of 38 / 28; stats wrapped onto two rows on mobile; bio label and text 22 / 18 px instead of 16; NFT grid 100 px from the tabs instead of 80 | `pages/_artist.scss` |
+| NFT page | Tablet: price card under the text instead of a 295 px column beside it; image 320 px instead of 420. Mobile: price card at the bottom; Figma puts it right under the title. Labels, minted date, creator and description at desktop sizes (22 / 18 px) instead of 16; "Go To Artist Page" sat beside the heading on mobile instead of under the cards | `pages/_nft-detail.scss` |
+| Marketplace | Header 40 px padding instead of 60 (tablet); title 34 px instead of 38 / 28; tab labels 22 px instead of 16; the grid section's own padding stacked on the container's | `pages/_marketplace.scss` |
+| Rankings | Header 50 / 30 px padding instead of 40; title 34 px instead of 38 / 28. Tablet: Figma has no "NFTs Sold" column and 24 px avatars. Mobile: rows were stacked cards with a label per value; Figma has one compact line per creator (#, artist, volume) and short tab labels (7d / 30d / 90d) on one row | `pages/_rankings.scss`, `rankings.html` (full tab names kept as `aria-label`) |
+
+Also different on purpose below desktop:
+
+- **Rankings mobile drops the Change column**, and with it the footnote that
+  explains it, because the Figma 375 frame has no Change column. Change is
+  still on tablet and desktop.
+- **Tab counts stay on mobile** (Figma hides them on the artist page); they
+  are real numbers.
+- **The Figma tablet homepage has the Discover More NFTs section twice**
+  (two identical 700 px blocks, a leftover in the file). The site has it
+  once, which is why that frame is 700 px taller than the page.
 - **Connect Wallet** desktop is within a few pixels of Figma (image height
   690 vs 642). Left as is.

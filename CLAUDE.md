@@ -180,6 +180,24 @@ real change.
   curl) and compare locally rather than calling it again per section.
   Gap list: docs/FIGMA-GAPS.md.
 
+## Measuring against Figma below desktop
+
+- `node tools/figma-layout.mjs <nodeId> [depth]` prints a frame's layers with
+  exact x / y / size, auto-layout gaps and padding, and text styles (Figma
+  REST API, cached in `design/figma/nodes-*.json`; node ids in
+  `design/figma/README.md`). Measure the site's boxes with
+  `getBoundingClientRect()` in headless Chrome and compare numbers, instead
+  of eyeballing PNGs.
+- `.container-section` sets `padding: 40px 72px !important` (tablet) and
+  `padding-inline: 30px !important` (mobile). A component that is also a
+  `.container-section` can't change its padding below desktop without
+  `!important` and an equal-or-higher selector; a plain `padding` rule
+  silently loses (Connect Wallet overflowed by 67 px that way). Sections that
+  add their own `padding-block` on top of it double the gap (Top Categories,
+  Marketplace grid did).
+- The Figma tablet homepage frame contains "Discover more NFTs" twice; that
+  is a leftover in the file, not a section to build.
+
 ## Stack quick reference
 
 - **Backend**: Node/Express 5, MongoDB via Mongoose, JWT in an httpOnly

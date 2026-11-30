@@ -5,8 +5,11 @@
 **Live.** https://komilov-nft-marketplace.netlify.app runs end to end:
 Netlify (frontend, linked to GitHub `main`) → `/api` proxy → Render
 service `komilov-nft-api-6bjd` (Blueprint `nft-marketplace`, auto-deploys
-on push) → Atlas database `nft-marketplace-prod`. Nothing is blocked.
-Optional next: the possible-later items below, or an uptime ping.
+on push) → Atlas database `nft-marketplace-prod`. The tablet / mobile
+Figma pass is done and committed locally; next is the owner's OK to push
+(which redeploys Netlify and Render), then refresh
+`docs/showcase/home-mobile.png` from the live site. After that, optional:
+the possible-later items below, or an uptime ping.
 
 ## Roadmap
 
@@ -24,7 +27,7 @@ Optional next: the possible-later items below, or an uptime ping.
 | Live link in the README | ✅ done 2026-11-27 |
 | Showcase assets (cover, walkthrough video, screenshots, portfolio texts) in `docs/showcase/` | ✅ done 2026-11-30 |
 | Figma desktop fidelity pass + motion layer (WebGL ocean, GSAP) | ✅ done 2026-11-30 |
-| Figma tablet (834) / mobile (375) pixel pass | ⬜ blocked: Figma MCP quota used up; needs the frames exported once into `design/figma/` (see Open questions) |
+| Figma tablet (834) / mobile (375) pixel pass | ✅ done 2026-11-30 (local; deploy waits on the owner's OK to push) |
 | Live link in the owner's portfolio / freelance profiles (texts ready in `docs/showcase/portfolio.md`) | ⬜ owner |
 
 Possible later: a create-listing form, a buy flow that writes `Sale`
@@ -55,15 +58,18 @@ Full reasoning in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Open questions
 
-- Tablet/mobile Figma frames: the owner either exports all frames once
-  (Figma: click canvas → Ctrl+A → Export → PNG 1x → zip into
-  `design/figma/`), or enables the Figma desktop Dev Mode MCP (local, no quota).
-  Driving the heavy file through the Chrome extension didn't work (tab stays busy).
-
 - Keep the Render service awake with an uptime ping (one service fits the
   750 free hours), or accept a ~1 min cold start?
 
 ## Done
+
+- 2026-11-30 (evening): tablet / mobile Figma pass on all seven pages,
+  measured against the frames' exact layer geometry (`tools/figma-layout.mjs`,
+  Figma REST API). 54 px header, Figma section spacing and 38 / 28 px type
+  below desktop, Create Account / Connect Wallet side by side on tablet, NFT
+  page price card beside the text (tablet) / under the title (mobile),
+  compact mobile Rankings, visible form icons. List in docs/FIGMA-GAPS.md.
+  Desktop checked unchanged apart from the intended fixes; 35 tests pass.
 
 - 2026-11-30 (later): desktop Figma fidelity pass (container 1050, hero 510
   columns, Top Creators 12 in a 4/2/1 grid, Marketplace spacing, NFT "Go To
