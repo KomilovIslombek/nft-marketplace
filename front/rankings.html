@@ -67,10 +67,12 @@
              soldAt window on GET /api/rankings — not a client-side
              re-sort of the same numbers. -->
         <nav class="rankings-tabs container-section" aria-label="Ranking period" id="rankingsPeriods">
-            <button type="button" class="rankings-tabs__tab" data-period="7d">Last 7 days</button>
-            <button type="button" class="rankings-tabs__tab is-active" data-period="30d">Last 30 days</button>
-            <button type="button" class="rankings-tabs__tab" data-period="90d">Last 90 days</button>
-            <button type="button" class="rankings-tabs__tab" data-period="all">All time</button>
+            <!-- Short labels on mobile, as in the Figma 375 frame ("7d / 30d");
+                 aria-label keeps the full name for screen readers. -->
+            <button type="button" class="rankings-tabs__tab" data-period="7d" aria-label="Last 7 days"><span class="rankings-tabs__long">Last 7 days</span><span class="rankings-tabs__short" aria-hidden="true">7d</span></button>
+            <button type="button" class="rankings-tabs__tab is-active" data-period="30d" aria-label="Last 30 days"><span class="rankings-tabs__long">Last 30 days</span><span class="rankings-tabs__short" aria-hidden="true">30d</span></button>
+            <button type="button" class="rankings-tabs__tab" data-period="90d" aria-label="Last 90 days"><span class="rankings-tabs__long">Last 90 days</span><span class="rankings-tabs__short" aria-hidden="true">90d</span></button>
+            <button type="button" class="rankings-tabs__tab" data-period="all" aria-label="All time"><span class="rankings-tabs__long">All time</span><span class="rankings-tabs__short" aria-hidden="true">All time</span></button>
         </nav>
 
         <!-- Table body is populated by assets/js/rankings.js -->

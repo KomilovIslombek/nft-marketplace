@@ -15,8 +15,13 @@
     align-items: center;
     padding: 80px 0 40px;
 
+    // Figma "Headline + Subhead": 40px around it on tablet, 30 on mobile
+    // (beats .container-section's own shorthand, hence !important).
     @include media-max($bp-tablet) {
-        padding: 50px 0 30px;
+        padding-block: 40px !important;
+    }
+    @include media-max($bp-mobile) {
+        padding-block: 30px !important;
     }
 
     &__inner {
@@ -24,6 +29,13 @@
         flex-direction: column;
         gap: 10px;
         width: 100%;
+
+        @include media-max($bp-tablet) {
+            gap: 20px;
+        }
+        @include media-max($bp-mobile) {
+            gap: 10px;
+        }
     }
 
     &__title {
@@ -32,7 +44,10 @@
         color: $text-color-white;
 
         @include media-max($bp-tablet) {
-            @include work-sans(600, 34px, 120%);
+            @include work-sans(600, 38px, 46px);
+        }
+        @include media-max($bp-mobile) {
+            @include work-sans(600, 28px, 39px);
         }
     }
 
@@ -41,7 +56,7 @@
         color: $text-color-white;
 
         @include media-max($bp-tablet) {
-            @include work-sans(400, 16px, 140%);
+            @include work-sans(400, 16px, 22px);
         }
     }
 }
@@ -76,9 +91,7 @@
         transition: color $transition-base;
 
         @include media-max($bp-mobile) {
-            @include work-sans(600, 14px, 140%);
-            padding: 0 14px;
-            height: 48px;
+            padding: 0 10px;
         }
 
         &:hover {
@@ -90,11 +103,37 @@
             border-bottom-color: $caption-label-text;
         }
     }
+
+    &__short {
+        display: none;
+    }
+
+    @include media-max($bp-mobile) {
+        flex-wrap: nowrap;
+
+        &__long {
+            display: none;
+        }
+        &__short {
+            display: inline;
+        }
+    }
 }
 
 .rankings-section {
     width: 100%;
     padding: 20px 0 80px; // Figma keeps the page background here; rows are the cards
+
+    // Figma "Rankings" list: 40px above and below, below desktop. The
+    // 20px row spacing of the table adds to the top, so take it off here.
+    @include media-max($bp-tablet) {
+        padding: 0;
+
+        > .container-section {
+            padding-top: 20px !important;
+            padding-bottom: 20px !important;
+        }
+    }
 }
 
 .rankings__status {
@@ -115,6 +154,11 @@
     @include work-sans(400, 14px, 160%);
     color: $caption-label-text;
     margin-top: 24px;
+
+    // It explains the Change column, which the mobile table doesn't show.
+    @include media-max($bp-mobile) {
+        display: none;
+    }
 }
 
 .rankings-table {
@@ -180,6 +224,20 @@
         width: 60px;
     }
 
+    // Figma tablet has no "NFTs Sold" column, mobile only # / Artist /
+    // Volume. The numbers are still on the desktop table and the artist page.
+    @include media-max($bp-tablet) {
+        th:nth-child(4),
+        td:nth-child(4) {
+            display: none;
+        }
+
+        thead th,
+        tbody td {
+            padding: 12px 20px;
+        }
+    }
+
     &__num-col {
         text-align: right !important;
     }
@@ -195,6 +253,14 @@
         height: 30px;
         border-radius: 50%;
         background: $background;
+
+        @include media-max($bp-tablet) {
+            width: 24px;
+            height: 24px;
+        }
+        @include media-max($bp-mobile) {
+            @include space-mono(400, 12px, 13px);
+        }
     }
 
     // The artist cell is a link to that creator's page — same #id=
@@ -217,12 +283,24 @@
         object-fit: cover;
         flex-shrink: 0;
         background: $background;
+
+        @include media-max($bp-tablet) {
+            width: 24px;
+            height: 24px;
+        }
     }
 
     &__name {
         @include work-sans(600, 20px, 140%);
         color: $text-color-white;
         transition: color $transition-base;
+
+        @include media-max($bp-tablet) {
+            @include work-sans(600, 22px, 31px);
+        }
+        @include media-max($bp-mobile) {
+            @include work-sans(400, 16px, 22px);
+        }
     }
 
     &__num {
@@ -257,66 +335,40 @@
         }
     }
 
-    // ---------- Mobile: rows become stacked cards ----------
-    // A five-column table can't survive 490px. Each row turns into a
-    // block, and every stat cell grows a label from its data-label
-    // attribute so the numbers still say what they are.
+    // ---------- Mobile: one compact line per creator ----------
+    // Figma 375 frame: # / Artist / Volume only, 12px mono numbers, rows
+    // 50px tall. Change is dropped there, and with it the note explaining it.
     @include media-max($bp-mobile) {
-        display: block;
+        border-spacing: 0 20px;
 
-        thead {
+        th:nth-child(3),
+        td:nth-child(3) {
             display: none;
         }
 
-        tbody,
-        tbody tr,
+        thead th,
         tbody td {
-            display: block;
-            width: 100%;
+            padding: 12px 10px;
         }
 
-        tbody tr {
-            padding: 16px 20px;
-            margin-bottom: 16px;
-            background: $background-secondary;
-            border-radius: $radius-lg;
+        thead th {
+            @include space-mono(400, 12px, 13px);
+
+            &:first-child {
+                @include space-mono(400, 16px, 22px);
+            }
         }
 
-        tbody td,
-        tbody td:first-child,
-        tbody td:last-child {
-            background: none;
-            border-radius: 0;
+        &__rank-col {
+            width: 44px;
         }
 
-        tbody td {
-            padding: 6px 0;
-            border-bottom: none;
+        &__artist {
+            gap: 12px;
         }
 
-        // Rank sits inline with the artist rather than on its own line.
-        tbody td[data-label='#'] {
-            @include space-mono(400, 14px, 140%);
-            color: $caption-label-text;
-            padding-bottom: 0;
-        }
-
-        tbody td[data-label]:not([data-label='#']):not([data-label='Artist'])::before {
-            content: attr(data-label);
-            @include work-sans(500, 14px, 140%);
-            color: $caption-label-text;
-        }
-
-        tbody td[data-label]:not([data-label='#']):not([data-label='Artist']) {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        &__num,
-        &__change {
-            text-align: right;
+        &__num {
+            @include space-mono(400, 12px, 13px);
         }
     }
 }
