@@ -14,6 +14,9 @@ project, built and documented the way a production app would be.
 
 **Live demo:** **<https://komilov-nft-marketplace.netlify.app>** (frontend on Netlify, API on Render's free tier: the first load after ~15 idle minutes can take up to a minute while the server wakes up)
 · **Why it's built this way:** [docs/DECISIONS.md](docs/DECISIONS.md)
+· **32-second walkthrough:** [docs/showcase/walkthrough.mp4](docs/showcase/walkthrough.mp4)
+
+![NFT Marketplace: cover](docs/showcase/cover.png)
 
 > Every number on the site comes from the database. There are no hardcoded
 > "240k+ artists". The NFTs, creators and sale history are demo data
@@ -35,7 +38,7 @@ to show real data or removed. See [Status](#status-whats-built-vs-not).
 
 ## Table of contents
 
-- [Tech stack](#tech-stack)
+- [Tech stack and engineering](#tech-stack-and-engineering)
 - [Project structure](#project-structure)
 - [Status: what's built vs. not](#status-whats-built-vs-not)
 - [Getting started](#getting-started)
@@ -47,7 +50,7 @@ to show real data or removed. See [Status](#status-whats-built-vs-not).
 
 ---
 
-## Tech stack
+## Tech stack and engineering
 
 **Frontend**
 - Static HTML5 pages, no framework or bundler
@@ -68,6 +71,15 @@ to show real data or removed. See [Status](#status-whats-built-vs-not).
 - Frontend: [Netlify](https://www.netlify.com/), which also proxies `/api/*` to the backend
 - Backend: [Render](https://render.com/) web service ([`render.yaml`](render.yaml) Blueprint)
 - Database: [MongoDB Atlas](https://www.mongodb.com/atlas) M0
+
+**Engineering highlights** (the reasoning behind each is in [docs/DECISIONS.md](docs/DECISIONS.md))
+- **REST API, 17 endpoints**: auth, NFT CRUD with owner-only edit/delete, public profiles, rankings, trending, stats ([API reference](#api-reference))
+- **Auth without tokens in JavaScript**: the JWT lives in an `httpOnly` + `SameSite=Strict` + `Secure` cookie, so XSS can't read it and CSRF can't send it. Google sign-in verifies the ID token server-side.
+- **MongoDB aggregation pipelines**: creator rankings with period-over-period change (7d / 30d / 90d / all), trending NFTs and categories (`$group`, `$lookup`, `$topN`), all computed from immutable `Sale` records
+- **Security basics done deliberately**: one error message for wrong password and unknown email, regex-escaped search (no ReDoS), user content rendered with `textContent` (no stored XSS), CORS allowlist in production, random demo passwords because the repo is public
+- **Tests + CI**: 35 integration tests run the real Express app against an in-memory MongoDB. GitHub Actions runs them on every push.
+- **Production deploy**: Netlify serves the static frontend and proxies `/api` to Render, so the auth cookie stays first-party in every browser, Safari included. The frontend retries GETs while the free-tier server wakes up. Every push to `main` redeploys both.
+- **No fake data**: every number on screen comes from the database. Template features with no backend (collections, auctions, newsletter) were removed or made honest instead of faked.
 
 ## Project structure
 
@@ -112,7 +124,8 @@ nft-marketplace/
 ├── docs/
 │   ├── DEPLOYMENT.md             # step-by-step free-tier deploy guide
 │   ├── DECISIONS.md              # the key design decisions and their trade-offs
-│   └── screenshots/
+│   ├── screenshots/              # images used in this README
+│   └── showcase/                 # cover banner, walkthrough video, portfolio texts
 ├── netlify.toml                  # frontend hosting + /api proxy to Render
 ├── render.yaml                   # backend hosting (Render Blueprint)
 └── .github/workflows/test.yml    # CI: backend tests on every push

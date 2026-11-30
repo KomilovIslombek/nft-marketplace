@@ -22,7 +22,8 @@ Optional next: the possible-later items below, or an uptime ping.
 | Atlas prod DB + seed, Render API, Google OAuth origin | ✅ done 2026-11-27 |
 | Netlify linked to GitHub (auto-deploy on push) | ✅ done 2026-11-27 |
 | Live link in the README | ✅ done 2026-11-27 |
-| Live link in the owner's portfolio / freelance profiles | ⬜ owner |
+| Showcase assets (cover, walkthrough video, screenshots, portfolio texts) in `docs/showcase/` | ✅ done 2026-11-30 |
+| Live link in the owner's portfolio / freelance profiles (texts ready in `docs/showcase/portfolio.md`) | ⬜ owner |
 
 Possible later: a create-listing form, a buy flow that writes `Sale`
 documents, rate limiting on auth.
@@ -56,6 +57,13 @@ Full reasoning in [docs/DECISIONS.md](docs/DECISIONS.md).
   750 free hours), or accept a ~1 min cold start?
 
 ## Done
+
+- 2026-11-30: showcase kit in `docs/showcase/` (1600×1200 cover, 32 s
+  walkthrough MP4 at 4.7 MB, six live-site screenshots, portfolio texts for
+  Upwork / Contra / Behance / hh.uz). README gained a "Tech stack and
+  engineering" section. Removed the template's "more than 50k NFTs" claim
+  from the Marketplace page. Screenshots hide Netlify's injected free-tier
+  "Powered by Netlify" badge (host UI, not part of the app).
 
 - 2026-11-27: live. Render Blueprint created (komilov-nft-api-6bjd), prod DB
   seeded, Netlify proxy pointed at it, Google OAuth origin added, Netlify
