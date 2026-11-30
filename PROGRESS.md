@@ -6,10 +6,9 @@
 Netlify (frontend, linked to GitHub `main`) → `/api` proxy → Render
 service `komilov-nft-api-6bjd` (Blueprint `nft-marketplace`, auto-deploys
 on push) → Atlas database `nft-marketplace-prod`. The tablet / mobile
-Figma pass is done and committed locally; next is the owner's OK to push
-(which redeploys Netlify and Render), then refresh
-`docs/showcase/home-mobile.png` from the live site. After that, optional:
-the possible-later items below, or an uptime ping.
+Figma pass is deployed and `docs/showcase/home-mobile.png` is retaken
+from the live site. Next, optional: the possible-later items below, or
+an uptime ping.
 
 ## Roadmap
 
@@ -27,7 +26,7 @@ the possible-later items below, or an uptime ping.
 | Live link in the README | ✅ done 2026-11-27 |
 | Showcase assets (cover, walkthrough video, screenshots, portfolio texts) in `docs/showcase/` | ✅ done 2026-11-30 |
 | Figma desktop fidelity pass + motion layer (WebGL ocean, GSAP) | ✅ done 2026-11-30 |
-| Figma tablet (834) / mobile (375) pixel pass | ✅ done 2026-11-30 (local; deploy waits on the owner's OK to push) |
+| Figma tablet (834) / mobile (375) pixel pass | ✅ done 2026-11-30, deployed |
 | Live link in the owner's portfolio / freelance profiles (texts ready in `docs/showcase/portfolio.md`) | ⬜ owner |
 
 Possible later: a create-listing form, a buy flow that writes `Sale`
