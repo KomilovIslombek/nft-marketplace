@@ -175,6 +175,18 @@
         gap: 40px;
     }
 
+    &__more-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    &__artist-btn[hidden] {
+        display: none;
+    }
+
     &__more-title {
         @include work-sans(600, 38px, 120%);
         text-transform: capitalize;

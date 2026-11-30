@@ -5,9 +5,9 @@
 // grid below — same visual pattern (tabs with counts, cards on a
 // secondary-background section), no need for a second copy.
 //
-// No cover photo — there's no per-artist banner image in the data
-// model, and using a stock/placeholder image as if it were the
-// artist's own would misrepresent it. A gradient stands in instead.
+// Cover: there's no per-artist banner field in the data model, so the
+// cover is the artist's own newest NFT (artist.js sets --cover-image),
+// under the Figma purple gradient. Never a stock image passed off as theirs.
 // =====================================================
 
 .artist-header {
@@ -22,17 +22,33 @@
         }
     }
 
+    // Figma: 320px cover on desktop, 280 tablet, 250 mobile.
     &__cover {
         width: 100%;
-        height: 240px;
+        height: 320px;
         background: linear-gradient(180deg, rgba(162, 89, 255, 0) 0%, #9747ff 100%), $background-secondary;
+        background-size: cover;
+        background-position: center;
 
+        &.has-image {
+            background:
+                linear-gradient(180deg, rgba(162, 89, 255, 0) 0%, rgba(151, 71, 255, .85) 100%),
+                var(--cover-image) center / cover no-repeat,
+                $background-secondary;
+        }
+
+        @include media-max($bp-tablet) {
+            height: 280px;
+        }
         @include media-max($bp-mobile) {
-            height: 160px;
+            height: 250px;
         }
     }
 
+    // padding-top 0: the container's usual 80px would push the avatar
+    // below the cover, cancelling its negative margin.
     &__info {
+        padding-top: 0 !important;
         padding-bottom: 40px;
     }
 

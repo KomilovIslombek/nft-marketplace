@@ -3,8 +3,12 @@
     &__grid{
 
         display: grid;
-        column-gap: $space-lg;
-        grid-template-columns: 1fr 1fr;
+        column-gap: 30px;
+        // Figma: two 510px columns in the 1050px container. Capping the text
+        // column at 510 is what makes the headline wrap like the mockup
+        // ("Discover / Digital Art & / Collect NFTs").
+        grid-template-columns: minmax(0, 510px) minmax(0, 510px);
+        justify-content: space-between;
         grid-template-areas:
             "title  image"
             "desc   image"
@@ -163,7 +167,8 @@
             object-fit: cover;
         }
 
-        img {
+        // Only the artwork, not the avatar or the back face's logo.
+        img.hero__image {
             border-radius: 20px 20px 0 0;
             width: 100%;
             height: 401px;

@@ -14,12 +14,18 @@
 
   &__title {
     @include work-sans(600, 2.375rem, 120%);
+    @include media-max($bp-tablet) {
+      @include work-sans(600, 28px, 140%);
+    }
     text-transform: capitalize;
     color: $text-color-white;
   }
 
   &__subtitle {
     @include work-sans(400, 1.375rem, 160%);
+    @include media-max($bp-tablet) {
+      @include work-sans(400, 16px, 140%);
+    }
     color: $text-color-white;
   }
 

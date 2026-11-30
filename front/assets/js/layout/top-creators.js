@@ -15,8 +15,8 @@
 // and must never reach innerHTML.
 // =====================================================
 
-// Matches the eight cards the Figma section was designed around.
-const TOP_CREATORS_LIMIT = 8;
+// Figma shows three rows of four (12 cards); fewer creators simply means fewer cards.
+const TOP_CREATORS_LIMIT = 12;
 
 document.addEventListener('DOMContentLoaded', loadTopCreators);
 

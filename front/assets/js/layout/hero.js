@@ -102,6 +102,13 @@ function renderHeroCard(card, nft) {
   avatar.hidden = false;
   card.querySelector('.hero__image-author-name').textContent = nft.creator?.username ?? 'Unknown artist';
 
+  const back = card.querySelector('.hero__card-face--back');
+  if (back) {
+    back.querySelector('[data-back="title"]').textContent = nft.title;
+    back.querySelector('[data-back="price"]').textContent = `${nft.price} ETH`;
+    back.querySelector('[data-back="bid"]').textContent = `${nft.highestBid} wETH`;
+  }
+
   card.classList.remove('is-loading');
 }
 

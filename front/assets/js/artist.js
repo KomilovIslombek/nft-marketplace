@@ -56,6 +56,17 @@ function showError(status, message) {
 function renderProfile(user, created, owned) {
   const avatarUrl = user.avatarUrl || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(user.username)}`;
   document.getElementById('artistAvatar').src = avatarUrl;
+
+  // Figma's cover is a wide artwork behind the avatar. There's no banner
+  // field in the data model, so the cover is the artist's own newest
+  // piece (real work of theirs, not a stock image), dimmed by the
+  // gradient in _artist.scss. No NFTs yet = gradient only.
+  const coverNft = created.nfts[0];
+  const cover = document.getElementById('artistCover');
+  if (coverNft && cover) {
+    cover.style.setProperty('--cover-image', `url("${encodeURI(coverNft.imageUrl)}")`);
+    cover.classList.add('has-image');
+  }
   document.getElementById('artistName').textContent = user.username;
 
   document.getElementById('artistCreatedCount').textContent = created.pagination.total;

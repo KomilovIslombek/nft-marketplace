@@ -106,7 +106,15 @@
             </div>
 
             <section class="nft-detail__more container-section">
-                <h2 class="nft-detail__more-title">More from this artist</h2>
+                <!-- Figma: section headline with a "Go To Artist Page" button on the
+                     right. Hidden until nft-detail.js knows the creator's id. -->
+                <div class="nft-detail__more-header">
+                    <h2 class="nft-detail__more-title">More from this artist</h2>
+                    <a href="./marketplace.html" class="btn btn-primary nft-detail__artist-btn" id="nftArtistPageBtn" hidden>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.125 10H16.875M16.875 10L11.25 4.375M16.875 10L11.25 15.625" stroke="#A259FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Go To Artist Page
+                    </a>
+                </div>
                 <p class="marketplace-grid__status" id="nftMoreStatus" hidden></p>
                 <div class="nft-detail__more-grid" id="nftMoreGrid"></div>
             </section>
@@ -184,5 +192,12 @@
     <script src="assets/js/components/nft-card.js"></script>
     <script src="assets/js/nft-detail.js"></script>
 
+
+    <!-- Motion layer: decoration only, the page works without it.
+         GSAP + ScrollTrigger are vendored (no CDN); ocean.js is our own WebGL. -->
+    <script src="assets/js/vendor/gsap.min.js" defer></script>
+    <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/motion/ocean.js" defer></script>
+    <script src="assets/js/motion/reveal.js" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
         <p class="artist-header__status" id="artistStatus">Loading artist&hellip;</p>
 
         <div id="artistContent" hidden>
-            <div class="artist-header__cover"></div>
+            <div class="artist-header__cover" id="artistCover"></div>
 
             <div class="artist-header__info container-section">
                 <img class="artist-header__avatar" id="artistAvatar" alt="">
@@ -176,5 +176,12 @@
     <script src="assets/js/components/nft-card.js"></script>
     <script src="assets/js/artist.js"></script>
 
+
+    <!-- Motion layer: decoration only, the page works without it.
+         GSAP + ScrollTrigger are vendored (no CDN); ocean.js is our own WebGL. -->
+    <script src="assets/js/vendor/gsap.min.js" defer></script>
+    <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/motion/ocean.js" defer></script>
+    <script src="assets/js/motion/reveal.js" defer></script>
 </body>
 </html>

@@ -67,6 +67,10 @@ to show real data or removed. See [Status](#status-whats-built-vs-not).
 - Integration tests with Node's built-in test runner (`node:test`) + [supertest](https://github.com/ladjs/supertest), against an in-memory MongoDB ([mongodb-memory-server](https://github.com/typegoose/mongodb-memory-server))
 - GitHub Actions runs them on every push
 
+**Motion**
+- [GSAP](https://gsap.com/) + [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/), vendored in `front/assets/js/vendor/` (no CDN)
+- Raw WebGL particle background (`front/assets/js/motion/ocean.js`)
+
 **Hosting (free tier)**
 - Frontend: [Netlify](https://www.netlify.com/), which also proxies `/api/*` to the backend
 - Backend: [Render](https://render.com/) web service ([`render.yaml`](render.yaml) Blueprint)
@@ -79,6 +83,7 @@ to show real data or removed. See [Status](#status-whats-built-vs-not).
 - **Security basics done deliberately**: one error message for wrong password and unknown email, regex-escaped search (no ReDoS), user content rendered with `textContent` (no stored XSS), CORS allowlist in production, random demo passwords because the repo is public
 - **Tests + CI**: 35 integration tests run the real Express app against an in-memory MongoDB. GitHub Actions runs them on every push.
 - **Production deploy**: Netlify serves the static frontend and proxies `/api` to Render, so the auth cookie stays first-party in every browser, Safari included. The frontend retries GETs while the free-tier server wakes up. Every push to `main` redeploys both.
+- **Motion**: a WebGL "ocean" of ~16k particles behind every page (a hand-written shader, no Three.js, ~6 KB). GSAP ScrollTrigger drives the hero intro, a hero NFT card that turns 360° on scroll (its back shows the real price), staggered card reveals and a parallax spotlight. With `prefers-reduced-motion` it's all off and the ocean is one still frame.
 - **No fake data**: every number on screen comes from the database. Template features with no backend (collections, auctions, newsletter) were removed or made honest instead of faked.
 
 ## Project structure
@@ -157,6 +162,10 @@ Marketplace, Rankings**. All of them are implemented.
 - ✅ **`Sale` model**: the event that moves an NFT's `owner`, so "Created" and "Owned" really differ. It's the source of every volume figure.
 - ✅ **35 backend integration tests**, run on every push by GitHub Actions
 - ✅ **Production setup**: Netlify + Render + Atlas config, a CORS allowlist, secure cookies behind a same-origin proxy, cold-start handling ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
+
+**Fidelity to the Figma file:** every desktop frame was compared side by side
+with the built page, and the spacing, typography and layout gaps were fixed.
+What still differs, and why, is listed in [docs/FIGMA-GAPS.md](docs/FIGMA-GAPS.md).
 
 **Deliberately not built (honest gaps, not bugs):**
 - **No buy/checkout flow, so no sale is ever created by a user action.** The `Sale` model and everything that aggregates it are real code paths; the sales in the database come from `npm run seed` (fixed random seed, so every run produces the same history). Demo content, real mechanism.

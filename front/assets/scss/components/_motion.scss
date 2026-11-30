@@ -1,0 +1,100 @@
+// =====================================================
+// _MOTION.SCSS
+// Styles that the motion layer (assets/js/motion/*) relies on:
+// the WebGL ocean canvas and the two-faced hero card.
+// =====================================================
+
+// Fixed behind every page. z-index -1 puts it above the body's own
+// background but under all content; sections with their own background
+// simply cover it.
+.ocean-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+// ---------- Hero card that turns 360° on scroll ----------
+.hero__image-card {
+    perspective: 1400px;
+}
+
+.hero__card-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.hero__card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.hero__card-face--back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding: 40px;
+    background:
+        radial-gradient(120% 90% at 80% 0%, rgba(162, 89, 255, .55) 0%, rgba(162, 89, 255, 0) 60%),
+        $background-secondary;
+    border: 1px solid rgba(162, 89, 255, .45);
+}
+
+.hero__back-logo {
+    width: 180px;
+    height: auto;
+}
+
+.hero__back-title {
+    @include work-sans(600, 30px, 120%);
+    color: $text-color-white;
+}
+
+.hero__back-stats {
+    display: flex;
+    gap: 40px;
+    margin: 0;
+
+    div {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 6px;
+    }
+
+    dt {
+        @include space-mono(400, 12px, 110%);
+        color: $caption-label-text;
+    }
+
+    dd {
+        margin: 0;
+        @include space-mono(700, 22px, 120%);
+        color: $text-color-white;
+    }
+}
+
+.hero__back-cta {
+    @include work-sans(600, 16px, 140%);
+    color: $call-to-action;
+}
+
+// Visitors who asked for less motion get no hover lifts either.
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

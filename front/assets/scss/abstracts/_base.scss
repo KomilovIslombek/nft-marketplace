@@ -24,14 +24,16 @@ body {
 }
 
 .container-section {
-    max-width: 1100px;
+    // Figma: 1050px content column on the 1280 desktop frame (115px gutters),
+    // 72px gutters on the 834 tablet frame, 30px on the 375 mobile frame.
+    max-width: 1050px;
     width: 100%;
     margin-inline: auto;
     padding: 80px 0;
 
     /* Mobile: image moves above the button */
     @include media-max ($bp-tablet) {
-        padding: 40px 55px !important;
+        padding: 40px 72px !important;
     }
 
     @include media-max ($bp-mobile) {

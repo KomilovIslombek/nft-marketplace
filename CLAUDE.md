@@ -162,6 +162,24 @@ still converts CRLF to LF, and the file then shows up as modified. After a
 bulk `sed`, run `git diff --stat` and `git checkout --` any file with no
 real change.
 
+## Motion layer (assets/js/motion/, vendor/)
+
+- `ocean.js` is a raw-WebGL particle background, `reveal.js` uses the vendored
+  GSAP + ScrollTrigger. Both load `defer` at the end of every page, after the
+  page scripts. A new page needs the same four `<script defer>` tags.
+- **Don't use `gsap.from()` on elements with a CSS `transition: all`** (e.g.
+  `.hero__cta`). from() reads the mid-transition value as its end state, and
+  the element stays invisible. Use `fromTo()` with explicit end values plus
+  `clearProps`. This happened on the hero CTA (Nov 2026).
+- The in-app Browser pane pauses `requestAnimationFrame` while it's hidden, so
+  GSAP looks frozen there (opacity 0). Verify motion in headless Chrome over
+  CDP instead (`chrome --headless=new --remote-debugging-port=...`, then
+  `Page.captureScreenshot`), not in a hidden pane.
+- The Figma MCP (Starter plan) has a monthly call limit; it ran out after
+  ~10 calls on 2026-11-30. Download a frame once (`get_screenshot` →
+  curl) and compare locally rather than calling it again per section.
+  Gap list: docs/FIGMA-GAPS.md.
+
 ## Stack quick reference
 
 - **Backend**: Node/Express 5, MongoDB via Mongoose, JWT in an httpOnly

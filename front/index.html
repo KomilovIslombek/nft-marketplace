@@ -103,14 +103,30 @@
                 <!-- A real NFT, filled in by assets/js/layout/hero.js (the
                      runner-up from GET /api/trending/nfts — the #1 is already
                      the spotlight banner further down the page). -->
+                <!-- Two faces so the card can turn 360° on scroll
+                     (assets/js/motion/reveal.js). The back shows the same
+                     NFT's real price and highest bid. -->
                 <a class="hero__image-card is-loading" id="heroFeatured" href="./marketplace.html">
-                    <img alt="" class="hero__image" width="510" height="401">
-                    <div class="hero__image-caption">
-                        <p class="hero__image-title">&nbsp;</p>
-                        <p class="hero__image-author">
-                            <img alt="" width="24" height="24" hidden>
-                            <span class="hero__image-author-name">&nbsp;</span>
-                        </p>
+                    <div class="hero__card-3d">
+                        <div class="hero__card-face hero__card-face--front">
+                            <img alt="" class="hero__image" width="510" height="401">
+                            <div class="hero__image-caption">
+                                <p class="hero__image-title">&nbsp;</p>
+                                <p class="hero__image-author">
+                                    <img alt="" width="24" height="24" hidden>
+                                    <span class="hero__image-author-name">&nbsp;</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hero__card-face hero__card-face--back" aria-hidden="true">
+                            <img src="./assets/images/logo.png" alt="" class="hero__back-logo" width="243" height="32">
+                            <p class="hero__back-title" data-back="title"></p>
+                            <dl class="hero__back-stats">
+                                <div><dt>Price</dt><dd data-back="price">&mdash;</dd></div>
+                                <div><dt>Highest bid</dt><dd data-back="bid">&mdash;</dd></div>
+                            </dl>
+                            <span class="hero__back-cta">View NFT &rarr;</span>
+                        </div>
                     </div>
                 </a>
 
@@ -553,5 +569,12 @@
     <script src="assets/js/layout/top-creators.js"></script>
     <script src="assets/js/layout/discover-more.js"></script>
 
+
+    <!-- Motion layer: decoration only, the page works without it.
+         GSAP + ScrollTrigger are vendored (no CDN); ocean.js is our own WebGL. -->
+    <script src="assets/js/vendor/gsap.min.js" defer></script>
+    <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/motion/ocean.js" defer></script>
+    <script src="assets/js/motion/reveal.js" defer></script>
 </body>
 </html>

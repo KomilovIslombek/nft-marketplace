@@ -9,6 +9,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
+    max-width: 330px; // Figma form column width
 
     &__group {
         position: relative;
@@ -19,7 +20,7 @@
     &__icon {
         position: absolute;
         left: 20px;
-        top: 25%;
+        top: 14px; // centred on the 46px input (the group also holds the error line)
         // transform: translateY(-50%);
         width: 18px;
         height: 18px;
@@ -27,20 +28,21 @@
         pointer-events: none; // clicks pass through to the input underneath
     }
 
+    // Figma: white 46px pills with a grey outline and dark text.
     &__input {
         width: 100%;
-        height: 56px;
+        height: 46px;
         border-radius: $radius-lg;
-        border: 1px solid transparent;
-        background: $background-secondary;
+        border: 1px solid $caption-label-text;
+        background: $text-color-white;
         padding: 0 20px 0 52px; // left padding clears the icon
         @include work-sans(400, 16px, 140%);
-        color: $text-color-white;
+        color: $background;
         outline: none;
         transition: border-color 0.2s ease;
 
         &::placeholder {
-            color: $caption-label-text;
+            color: $background;
         }
 
         &:focus {

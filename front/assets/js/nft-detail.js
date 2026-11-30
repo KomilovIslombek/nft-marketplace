@@ -71,7 +71,13 @@ function renderNft(nft) {
 
   const creatorLink = document.getElementById('nftCreatorLink');
   if (nft.creator?._id) {
-    creatorLink.href = `./artist.html#id=${encodeURIComponent(nft.creator._id)}`;
+    const artistHref = `./artist.html#id=${encodeURIComponent(nft.creator._id)}`;
+    creatorLink.href = artistHref;
+    const artistBtn = document.getElementById('nftArtistPageBtn');
+    if (artistBtn) {
+      artistBtn.href = artistHref;
+      artistBtn.hidden = false;
+    }
   } else {
     // No creator id to link to (shouldn't normally happen) — leave it as
     // plain, unclickable text rather than a link that goes nowhere useful.

@@ -55,7 +55,9 @@
     padding-bottom: 0 !important;
     border-top: 1px solid $background-secondary;
 
+    // Figma: four equal-width tabs across the full content column.
     &__tab {
+        flex: 1 0 0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -65,7 +67,10 @@
         border: none;
         border-bottom: 2px solid transparent;
         cursor: pointer;
-        @include work-sans(600, 18px, 140%);
+        @include work-sans(600, 22px, 140%);
+        @include media-max($bp-tablet) {
+            @include work-sans(600, 16px, 140%);
+        }
         color: $caption-label-text;
         white-space: nowrap;
         transition: color $transition-base;
@@ -89,8 +94,7 @@
 
 .rankings-section {
     width: 100%;
-    background: $background-secondary;
-    padding: 20px 0 80px;
+    padding: 20px 0 80px; // Figma keeps the page background here; rows are the cards
 }
 
 .rankings__status {
@@ -115,21 +119,50 @@
 
 .rankings-table {
     width: 100%;
-    border-collapse: collapse;
+    // Figma draws every row as its own rounded card with 20px between
+    // them, and the header as an outlined pill. `separate` + spacing is
+    // what lets table rows have gaps and rounded ends.
+    border-collapse: separate;
+    border-spacing: 0 20px;
 
     thead th {
-        @include work-sans(600, 16px, 140%);
+        @include space-mono(400, 16px, 140%);
         color: $caption-label-text;
         text-align: left;
-        padding: 16px 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 12px 20px;
+        border-top: 1px solid $background-secondary;
+        border-bottom: 1px solid $background-secondary;
         white-space: nowrap;
+
+        &:first-child {
+            border-left: 1px solid $background-secondary;
+            border-radius: $radius-lg 0 0 $radius-lg;
+        }
+        &:last-child {
+            border-right: 1px solid $background-secondary;
+            border-radius: 0 $radius-lg $radius-lg 0;
+        }
+    }
+
+    tbody tr {
+        transition: transform $transition-base;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
     }
 
     tbody td {
-        padding: 20px 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 12px 20px;
+        background: $background-secondary;
         vertical-align: middle;
+
+        &:first-child {
+            border-radius: $radius-lg 0 0 $radius-lg;
+        }
+        &:last-child {
+            border-radius: 0 $radius-lg $radius-lg 0;
+        }
 
         // Change / NFTs Sold / Volume line up under their right-aligned
         // headers. text-align on the inner <span> alone did nothing — an
@@ -151,9 +184,17 @@
         text-align: right !important;
     }
 
+    // Figma: the rank sits in a small dark circle.
     &__rank {
-        @include space-mono(400, 18px, 140%);
+        @include space-mono(400, 16px, 140%);
         color: $caption-label-text;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: $background;
     }
 
     // The artist cell is a link to that creator's page — same #id=
@@ -235,8 +276,17 @@
         }
 
         tbody tr {
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            background: $background-secondary;
+            border-radius: $radius-lg;
+        }
+
+        tbody td,
+        tbody td:first-child,
+        tbody td:last-child {
+            background: none;
+            border-radius: 0;
         }
 
         tbody td {

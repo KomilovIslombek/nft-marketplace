@@ -7,13 +7,21 @@
         margin-bottom: 40px;
     }
     
+    // Same heading scale as every other homepage section in the Figma file:
+    // 38/120% title, 22/160% subtitle on desktop; 28 and 16 below.
     &__title{
-        @include work-sans(600, 28px, 140%);
+        @include work-sans(600, 38px, 120%);
+        @include media-max($bp-tablet) {
+            @include work-sans(600, 28px, 140%);
+        }
         text-transform: capitalize;
         color: $text-color-white;
     }
     &__subtitle{
-        @include work-sans(400, 1rem, 140%);
+        @include work-sans(400, 22px, 160%);
+        @include media-max($bp-tablet) {
+            @include work-sans(400, 16px, 140%);
+        }
         color: $text-color-white;
         margin-top: 10px;
     }
