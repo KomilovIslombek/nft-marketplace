@@ -30,6 +30,13 @@
   }
 }
 
+// Between two breakpoints, e.g. tablet but not mobile.
+@mixin media-range($min, $max) {
+  @media screen and (min-width: $min + 1) and (max-width: $max) {
+    @content;
+  }
+}
+
 @mixin desktop {
   @media (min-width: $bp-tablet) {
     @content;

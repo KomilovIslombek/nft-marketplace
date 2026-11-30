@@ -28,7 +28,11 @@
         height: 560px;
         overflow: hidden;
 
+        // Figma: 420px on tablet, 320 on mobile.
         @include media-max($bp-tablet) {
+            height: 420px;
+        }
+        @include media-max($bp-mobile) {
             height: 320px;
         }
     }
@@ -46,9 +50,16 @@
         align-items: flex-start;
         padding: 40px 0;
 
+        // Figma tablet: still two columns (info, then the 295px price card)
+        // 30px apart. Mobile: one column, 20px between blocks, with the
+        // price card moved up under the title (see __main below).
         @include media-max($bp-tablet) {
+            gap: 30px;
+        }
+        @include media-max($bp-mobile) {
             flex-direction: column;
-            gap: 40px;
+            align-items: stretch;
+            gap: 20px;
         }
     }
 
@@ -58,6 +69,16 @@
         display: flex;
         flex-direction: column;
         gap: 30px;
+
+        // Its children join the body's flex column, so the price card can
+        // sit between the title block and "Created By", as in Figma.
+        @include media-max($bp-mobile) {
+            display: contents;
+
+            > :not(:first-child) {
+                order: 2;
+            }
+        }
     }
 
     &__title {
@@ -67,20 +88,32 @@
         margin-bottom: 10px;
 
         @include media-max($bp-tablet) {
-            @include work-sans(600, 34px, 120%);
+            @include work-sans(600, 38px, 46px);
+        }
+        @include media-max($bp-mobile) {
+            @include work-sans(600, 28px, 39px);
         }
     }
 
     &__minted {
         @include work-sans(400, 22px, 160%);
         color: $caption-label-text;
+
+        @include media-max($bp-tablet) {
+            @include work-sans(400, 16px, 22px);
+        }
     }
 
+    // Figma tablet/mobile labels: Space Mono Regular 16/22.
     &__label {
         @include space-mono(700, 22px, 160%);
         text-transform: capitalize;
         color: $caption-label-text;
         margin-bottom: 10px;
+
+        @include media-max($bp-tablet) {
+            @include space-mono(400, 16px, 22px);
+        }
     }
 
     &__creator {
@@ -100,18 +133,31 @@
         height: 32px;
         border-radius: 50%;
         object-fit: cover;
+
+        @include media-max($bp-tablet) {
+            width: 24px;
+            height: 24px;
+        }
     }
 
     &__creator-name {
         @include work-sans(600, 22px, 140%);
         text-transform: capitalize;
         color: $text-color-white;
+
+        @include media-max($bp-tablet) {
+            @include work-sans(400, 16px, 22px);
+        }
     }
 
     &__description {
         @include work-sans(400, 18px, 160%);
         color: $text-color-white;
         white-space: pre-line;
+
+        @include media-max($bp-tablet) {
+            @include work-sans(400, 16px, 22px);
+        }
     }
 
     &__tag {
@@ -136,13 +182,18 @@
         gap: 20px;
 
         @include media-max($bp-tablet) {
+            gap: 30px;
+        }
+        @include media-max($bp-mobile) {
             width: 100%;
+            order: 1;
         }
     }
 
     &__price-row {
         display: flex;
         justify-content: space-between;
+        gap: 20px;
     }
 
     &__price-title {
@@ -154,6 +205,11 @@
     &__price {
         @include space-mono(400, 22px, 140%);
         color: $text-color-white;
+
+        // In the 295px tablet card two 22px prices don't fit side by side.
+        @include media-range($bp-mobile, $bp-tablet) {
+            font-size: 18px;
+        }
     }
 
     &__bid-btn {
@@ -173,6 +229,15 @@
         display: flex;
         flex-direction: column;
         gap: 40px;
+
+        // Figma: 60px between the headline row and the cards on tablet, 30
+        // on mobile, where "Go To Artist Page" moves under the cards.
+        @include media-max($bp-tablet) {
+            gap: 60px;
+        }
+        @include media-max($bp-mobile) {
+            gap: 30px;
+        }
     }
 
     &__more-header {
@@ -181,6 +246,17 @@
         justify-content: space-between;
         gap: 20px;
         flex-wrap: wrap;
+
+        @include media-max($bp-mobile) {
+            display: contents;
+        }
+    }
+
+    &__artist-btn {
+        @include media-max($bp-mobile) {
+            order: 1;
+            width: 100%;
+        }
     }
 
     &__artist-btn[hidden] {

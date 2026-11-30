@@ -50,6 +50,10 @@
     &__info {
         padding-top: 0 !important;
         padding-bottom: 40px;
+
+        @include media-max($bp-tablet) {
+            padding-bottom: 30px !important;
+        }
     }
 
     &__avatar {
@@ -62,10 +66,13 @@
         margin-bottom: 30px;
         display: block;
 
+        // Figma tablet/mobile: the 120px avatar overlaps the cover by 70px;
+        // on mobile it is centred.
+        @include media-max($bp-tablet) {
+            margin-top: -70px;
+        }
         @include media-max($bp-mobile) {
-            width: 88px;
-            height: 88px;
-            margin-top: -44px;
+            margin-inline: auto;
         }
     }
 
@@ -76,7 +83,10 @@
         margin-bottom: 30px;
 
         @include media-max($bp-tablet) {
-            @include work-sans(600, 34px, 120%);
+            @include work-sans(600, 38px, 46px);
+        }
+        @include media-max($bp-mobile) {
+            @include work-sans(600, 28px, 39px);
         }
     }
 
@@ -85,6 +95,16 @@
         gap: 20px;
         margin-bottom: 30px;
         flex-wrap: wrap;
+
+        // Figma Stats: three equal columns (157px tablet, a third of the
+        // width on mobile, where a long label wraps under its number).
+        @include media-max($bp-tablet) {
+            display: grid;
+            grid-template-columns: repeat(3, 157px);
+        }
+        @include media-max($bp-mobile) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
     }
 
     &__stat {
@@ -95,6 +115,10 @@
     &__stat-value {
         @include space-mono(700, 28px, 140%);
         color: $text-color-white;
+
+        @include media-max($bp-tablet) {
+            @include space-mono(700, 22px, 35px);
+        }
     }
 
     &__stat-label {
@@ -111,11 +135,27 @@
         text-transform: capitalize;
         color: $caption-label-text;
         margin-bottom: 10px;
+
+        @include media-max($bp-tablet) {
+            @include space-mono(400, 16px, 22px);
+        }
     }
 
     &__bio {
         @include work-sans(400, 18px, 160%);
         color: $text-color-white;
         max-width: 600px;
+
+        @include media-max($bp-tablet) {
+            @include work-sans(400, 16px, 22px);
+        }
+    }
+}
+
+// The artist's NFT grid (shared .marketplace-section): Figma gives it 80px
+// above and below at every size, more than the Marketplace page uses.
+.artist-header__info ~ .marketplace-section > .container-section {
+    @include media-max($bp-tablet) {
+        padding-block: 80px !important;
     }
 }

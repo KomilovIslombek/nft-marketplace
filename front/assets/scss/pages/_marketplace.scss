@@ -17,6 +17,14 @@
         flex-direction: column;
         gap: 30px;
         width: 100%;
+
+        // Figma "Headline + Subhead": 60px above and below on tablet, 40 on mobile.
+        @include media-max($bp-tablet) {
+            padding-block: 60px !important;
+        }
+        @include media-max($bp-mobile) {
+            padding-block: 40px !important;
+        }
     }
 
     &__title {
@@ -26,7 +34,10 @@
         margin-bottom: 10px;
 
         @include media-max($bp-tablet) {
-            @include work-sans(600, 34px, 120%);
+            @include work-sans(600, 38px, 46px);
+        }
+        @include media-max($bp-mobile) {
+            @include work-sans(600, 28px, 39px);
         }
     }
 
@@ -35,7 +46,7 @@
         color: $text-color-white;
 
         @include media-max($bp-tablet) {
-            @include work-sans(400, 16px, 140%);
+            @include work-sans(400, 16px, 22px);
         }
     }
 }
@@ -100,9 +111,12 @@
         color: $caption-label-text;
         white-space: nowrap;
 
+        // Figma Tab Bar below desktop: 16px labels.
+        @include media-max($bp-tablet) {
+            @include work-sans(600, 16px, 22px);
+        }
         @include media-max($bp-mobile) {
-            @include work-sans(600, 16px, 140%);
-            padding: 0 12px;
+            padding: 0 10px;
         }
 
         &.is-active {
@@ -123,6 +137,10 @@
         background: $background-secondary;
         border-radius: $radius-lg;
         padding: 5px 10px;
+
+        @include media-max($bp-tablet) {
+            @include space-mono(400, 12px, 13px);
+        }
     }
 
     &__tab.is-active &__count {
@@ -165,6 +183,24 @@
     width: 100%;
     background: $background-secondary;
     padding: 60px 0 80px;
+
+    // Below desktop the inner .container-section's padding is the whole
+    // gap (this one was stacking on top of it): Figma "NFT Cards Section"
+    // is 60 / 80px on tablet and 40 / 40px on mobile.
+    @include media-max($bp-tablet) {
+        padding: 0;
+
+        > .container-section {
+            padding-top: 60px !important;
+            padding-bottom: 80px !important;
+        }
+    }
+    @include media-max($bp-mobile) {
+        > .container-section {
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
+        }
+    }
 }
 
 .marketplace-grid__status {
