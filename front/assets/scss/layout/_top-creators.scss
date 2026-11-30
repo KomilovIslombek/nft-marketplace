@@ -49,12 +49,22 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 30px;
 
+        // Figma shows 12 creators on desktop, 6 on tablet, 5 on mobile.
+        // The rest are the same ranking, just not on this summary.
         @include media-max($bp-tablet) {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            > .creator:nth-child(n + 7) {
+                display: none;
+            }
         }
         @include media-max($bp-mobile) {
             grid-template-columns: 1fr;
             gap: 20px;
+
+            > .creator:nth-child(n + 6) {
+                display: none;
+            }
         }
     }
 
@@ -77,7 +87,7 @@
         gap: 20px;
 
         @include media-max($bp-tablet) {
-            grid-template-columns: 66px 1fr;
+            grid-template-columns: 60px 1fr;
             justify-content: unset;
             align-items: unset;
             text-align: unset;

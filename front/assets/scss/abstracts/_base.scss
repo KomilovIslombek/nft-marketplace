@@ -98,13 +98,15 @@ i.none{
     transition: transform .6s ease !important;
 }
 
+// .container is only the header row. Figma's navigation bar: 50px side
+// padding on the 834 tablet frame, 30px on the 375 mobile frame.
 @media (max-width: $bp-tablet) {
     .container{
-        padding: 0 30px !important;
+        padding: 0 50px !important;
     }
 }
-@media (max-width: 480px) {
+@media (max-width: $bp-mobile) {
     .container{
-        padding: 0 20px !important;
+        padding: 0 30px !important;
     }
 }

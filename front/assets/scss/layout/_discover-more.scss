@@ -1,9 +1,24 @@
 .discover-more {
+    // Figma "Discover more NFTs": 80px under the cards on tablet, 60 on
+    // mobile (the other sections get 40).
+    &__container {
+        @include media-max($bp-tablet) {
+            padding-bottom: 80px !important;
+        }
+        @include media-max($bp-mobile) {
+            padding-bottom: 60px !important;
+        }
+    }
+
     &__header {
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
         margin-bottom: 60px;
+
+        @include media-max($bp-tablet) {
+            margin-bottom: 40px;
+        }
     }
 
     &__title {
@@ -21,6 +36,7 @@
         }
         text-transform: capitalize;
         color: $text-color-white;
+        margin-top: 10px;
     }
 
     // Loading / empty / error line. Deliberately a sibling of __flex,
@@ -41,7 +57,9 @@
 
     &__flex {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        // min(): on a 375 screen the column is 315px, and a hard 330px
+        // minimum pushed the cards 15px into the right gutter.
+        grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
         grid-template-rows: minmax(469px, 1fr);
         gap: 30px;
         align-items: stretch;
@@ -53,7 +71,9 @@
             }
         }
         @include media-max($bp-mobile) {
-            grid-template-rows: minmax(402px, 1fr);
+            grid-template-rows: none;
+            grid-auto-rows: minmax(402px, auto);
+            gap: 20px;
 
             .nft-card:nth-child(3) {
                 display: block;

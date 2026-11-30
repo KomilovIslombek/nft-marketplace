@@ -8,8 +8,18 @@
 .top-categories {
   padding-block: $space-3xl;
 
+  // Below desktop .container-section already gives the 40px Figma uses;
+  // this padding doubled it.
+  @include tablet {
+    padding-block: 0;
+  }
+
   &__header {
     margin-bottom: $space-lg;
+
+    @include tablet {
+      margin-bottom: 40px;
+    }
   }
 
   &__title {
@@ -27,6 +37,7 @@
       @include work-sans(400, 16px, 140%);
     }
     color: $text-color-white;
+    margin-top: 10px; // Figma Section Headline: 10px between heading and subhead
   }
 
   &__status {
@@ -45,6 +56,7 @@
 
     @include tablet {
       grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
 
       .category-card:nth-child(3) {
         display: none;

@@ -4,6 +4,12 @@
         text-transform: capitalize;
         color: $text-color-white;
         margin-bottom: 60px;
+
+        // Same 28/140 heading as the other sections below desktop.
+        @include media-max($bp-tablet) {
+            @include work-sans(600, 28px, 140%);
+            margin-bottom: 40px;
+        }
     }
 
     &__flex {

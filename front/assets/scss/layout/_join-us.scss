@@ -1,3 +1,13 @@
+.join-us > .container-section {
+    // Figma "Subscribe widget": 80px under the card on tablet.
+    @include media-max($bp-tablet) {
+        padding-bottom: 80px !important;
+    }
+    @include media-max($bp-mobile) {
+        padding-bottom: 40px !important;
+    }
+}
+
 .join-us__card{
     border-radius: $radius-lg;
     padding: 60px;
@@ -14,7 +24,7 @@
     
     @include media-max($bp-tablet) {
         gap: 30px;
-        padding: 40px;
+        padding: 40px 30px;
     }
     @include media-max($bp-mobile) {
         flex-direction: unset;
@@ -29,9 +39,12 @@
         width: min(425px, 100%);
         height: 310px;
 
+        // Figma tablet: photo and text are two equal 300px columns. As a
+        // flex item the photo shrank to 227px to make room for the text.
         @include media-max($bp-tablet) {
             width: 300px;
             height: 280px;
+            flex-shrink: 0;
         }
         @include media-max($bp-mobile) {
             width: 100%;
@@ -61,7 +74,6 @@
         @include media-max($bp-tablet) {
             @include work-sans(400, 16px, 140%);
         }
-        text-transform: capitalize;
         color: $text-color-white;
         margin: 10px 0 40px;
     }

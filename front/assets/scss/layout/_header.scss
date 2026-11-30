@@ -82,8 +82,9 @@
     }
 
     @include media-max($bp-tablet) {
+        // Figma tablet/mobile navigation: 54px tall (24px logo + 15px padding).
         &__row {
-            padding: 0 30px;
+            height: 54px;
         }
 
         &__logo{
@@ -93,10 +94,10 @@
 
         &__nav-list {
             position: absolute;
-            top: 100px;
+            top: 54px;
             left: -100%;
             width: 100%;
-            height: calc(100vh - 100px);
+            height: calc(100vh - 54px);
             background-color: $background-secondary;
             flex-direction: column;
             align-items: center;

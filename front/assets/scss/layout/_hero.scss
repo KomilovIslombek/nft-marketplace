@@ -16,7 +16,14 @@
             "stats  image";
 
 
+        // Figma Hero Section: 80px above and below on tablet, 40px on mobile
+        // (more than the 40px every other section gets).
+        @include media-max ($bp-tablet) {
+            padding-block: 80px !important;
+        }
+
         @include media-max ($bp-mobile) {
+            padding-block: 40px !important;
             grid-template-columns: 1fr;
             grid-template-areas:
             "title"
@@ -53,8 +60,8 @@
         @include media-max($bp-mobile) {
             margin: 10px 0 40px;
         }
-        
-        text-transform: capitalize;       
+
+        // Sentence case, as in Figma (capitalize turned it into Title Case).
         color: $text-color-white;
         margin: 20px 0 30px;
     }
@@ -103,23 +110,15 @@
             margin-top: 20px;
             grid-template-columns: repeat(3, 1fr);
         }
+        // Figma mobile: three 85px columns, 30px apart, left-aligned.
         @include media-max($bp-mobile) {
             margin-top: 40px;
-            justify-content: space-between;
+            grid-template-columns: repeat(3, 85px);
+            gap: 30px;
         }
 
         .stat {
             display: grid;
-
-            @include media-max($bp-mobile) {
-                &:nth-child(2) {
-                    place-items: center;
-                }
-                &:last-child {
-                    place-items: end;
-                }
-            }
-
         }
 
         .stat__number {
@@ -132,11 +131,12 @@
             color: $text-color-white;
         }
         
+        // Figma: the number is Space Mono, the label under it Work Sans.
         .stat__label {
-            @include space-mono(400, 23px, 160%);
+            @include work-sans(400, 24px, 160%);
 
             @include media-max($bp-tablet) {
-                @include space-mono(400, 16px, 140%);
+                @include work-sans(400, 16px, 140%);
             }
             text-transform: capitalize;
             color: $text-color-white;
@@ -173,11 +173,13 @@
             width: 100%;
             height: 401px;
 
+            // Figma Highlighted NFT: a 330 / 315px square card, the image
+            // taking what the 109px caption leaves.
             @include media-max($bp-tablet) {
-                height: 240px;
+                height: 221px;
             }
             @include media-max($bp-mobile) {
-                height: 260px;
+                height: 206px;
             }
         }
     }

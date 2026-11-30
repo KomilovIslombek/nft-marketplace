@@ -81,6 +81,9 @@
                 @include work-sans(600, 16px, 140%);
             }
             text-align: center;
+            @include media-max($bp-mobile) {
+                text-align: left; // Figma mobile: icon left, text left-aligned beside it
+            }
             color: $text-color-white;
         }
         &-desc {
@@ -89,6 +92,9 @@
                 @include work-sans(400, 12px, 140%);
             }
             text-align: center;
+            @include media-max($bp-mobile) {
+                text-align: left;
+            }
             color: $text-color-white;
         }
     }
